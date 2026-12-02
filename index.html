@@ -57,15 +57,19 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-DD8CDH64D3');
-      addEventListener('load', function () {
-        var tag = document.createElement('script');
-        tag.async = true;
-        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-DD8CDH64D3';
-        document.head.appendChild(tag);
-      });
+      // Automated browsers (scrapers, crawlers) made ~95% of GA "users" in
+      // Nov 2026 with 0-second visits, so they get no tag at all. Calls to
+      // gtag() still queue in dataLayer but are never sent.
+      if (!navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) {
+        gtag('js', new Date());
+        gtag('config', 'G-DD8CDH64D3');
+        addEventListener('load', function () {
+          var tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-DD8CDH64D3';
+          document.head.appendChild(tag);
+        });
+      }
     </script>
 
     <!-- Bing Webmaster Tools Verification -->

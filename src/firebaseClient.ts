@@ -15,6 +15,7 @@ import {
   connectAuthEmulator,
   GoogleAuthProvider,
   signInWithPopup,
+  getAdditionalUserInfo,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut as fbSignOut,
@@ -188,14 +189,25 @@ const getFirebaseErrorInfo = (err: unknown) => {
   return { code, message: serverMsg };
 };
 
+// Bots never create accounts, so GA's sign_up count is the real-user signal.
+// The gtag stub lives in index.html; it is absent in tests.
+export const trackSignUp = (method: "google" | "email") =>
+  (window as { gtag?: (...args: unknown[]) => void }).gtag?.(
+    "event",
+    "sign_up",
+    { method },
+  );
+
 export const signInWithGoogle = async () => {
   if (!auth) throw new Error("Firebase not initialized");
   try {
-    return await signInWithPopup(
+    const result = await signInWithPopup(
       auth,
       googleProvider,
       browserPopupRedirectResolver,
     );
+    if (getAdditionalUserInfo(result)?.isNewUser) trackSignUp("google");
+    return result;
   } catch (err: unknown) {
     console.error("signInWithGoogle error:", err);
     const { code, message } = getFirebaseErrorInfo(err);
@@ -217,7 +229,9 @@ export const signInWithEmail = async (email: string, password: string) => {
 export const signUpWithEmail = async (email: string, password: string) => {
   if (!auth) throw new Error("Firebase not initialized");
   try {
-    return await createUserWithEmailAndPassword(auth, email, password);
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    trackSignUp("email");
+    return result;
   } catch (err: unknown) {
     console.error("signUpWithEmail error:", err);
     const { code, message } = getFirebaseErrorInfo(err);
