@@ -1,6 +1,6 @@
 # Flight Data Visualizer
 
-This project analyzes personal flight history using Python and visualizes the data on an interactive map using a React and Vite-powered frontend.
+This project analyzes personal flight history using Python and visualizes the data on an interactive map using a React- and Vite-powered frontend.
 
 ## Table of Contents
 
