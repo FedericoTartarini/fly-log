@@ -5,7 +5,7 @@ FlyLog uses [Capacitor](https://capacitorjs.com/) to package the Vite production
 ## Why Capacitor (instead of a PWA URL wrapper)
 
 - **Bundled local assets (`webDir: "dist"`)**: Never wraps a remote URL; the app launches offline and avoids plain-wrapper rejections on Google Play and Apple Guideline 4.2.
-- **Native shell integration**: Safe-area insets (`viewport-fit=cover` + `--fl-safe-top` / `--fl-safe-bottom`), status bar theme syncing, splash screen, Android hardware back-button routing, and light haptics live in `src/utils/nativePlatform.ts`.
+- **Native shell integration**: Safe-area insets (`viewport-fit=cover` + `--fl-safe-top` / `--fl-safe-bottom`), status bar theme syncing, splash screen, and Android hardware back-button routing live in `src/utils/nativePlatform.ts`.
 - **Single codebase**: Web/PWA deployment on Netlify stays unchanged; Service Worker registration is skipped automatically on native platforms.
 
 ## Local Development
@@ -81,8 +81,8 @@ Personal Google Play accounts require **at least 12 opted-in testers continuousl
 
 Before submitting FlyLog for public App Store / Google Play review (not required to test Phase 1 locally or on internal tracks):
 
-- [x] **In-App Account Deletion**: Implemented in `src/components/AccountMenu.jsx` and `src/firebaseClient.ts` (`deleteCurrentUserAccount`) to remove all user Firestore flights and delete the Firebase Auth account (with password/recent-login re-authentication).
-- [x] **Privacy Policy URL**: Added `/privacy` (`src/pages/Privacy.jsx`), linked from both the footer and Account menu; complete App Store Privacy Nutrition Labels + Google Play Data Safety form when submitting.
+- [ ] **In-App Account Deletion**: Add a "Delete Account" flow in `src/components/AccountMenu.jsx` to remove all user Firestore flights and delete the Firebase Auth account (with password/recent-login re-authentication).
+- [ ] **Privacy Policy URL**: Add `/privacy`, linked from the footer and Account menu; complete App Store Privacy Nutrition Labels + Google Play Data Safety form when submitting.
 - [ ] **Native Google Sign-In + Sign in with Apple** *(or email-only v1)*: Replace `signInWithPopup` on native (`src/firebaseClient.ts`) with `@capacitor-firebase/authentication` and add **Sign in with Apple** (mandatory under Apple Guideline 4.8 whenever third-party login is offered), or hide Google Sign-In on native for v1.
 - [ ] **Native Firebase App Check**: Wire iOS App Attest / Android Play Integrity on native so AI flight parsing and flight status checks do not rely on web reCAPTCHA.
 

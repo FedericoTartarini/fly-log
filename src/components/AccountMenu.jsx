@@ -1,19 +1,14 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   ActionIcon,
-  Alert,
   Anchor,
   Button,
   Drawer,
-  Group,
-  Modal,
-  PasswordInput,
   Popover,
   Stack,
   Text,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { notifications } from "@mantine/notifications";
 import { IconUser } from "@tabler/icons-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -31,84 +26,19 @@ const initials = (user) => {
   return letters.toUpperCase();
 };
 
-// Account button with name, email, Appearance, Language, About, Privacy,
-// Sign out and Delete account. A bottom sheet on phones and a dropdown on
-// wider screens. Signed-out visitors get the same button, so they can still
-// change language and theme.
+// Account button with name, email, Appearance, Language, About and Sign out.
+// A bottom sheet on phones and a dropdown on wider screens. Signed-out
+// visitors get the same button, so they can still change language and theme.
 function AccountMenu({ isPhone }) {
   const [opened, { toggle, close }] = useDisclosure(false);
-  const [deleteOpened, { open: openDelete, close: closeDelete }] =
-    useDisclosure(false);
-  const [deletePassword, setDeletePassword] = useState("");
-  const [deleteError, setDeleteError] = useState(null);
-  const [deleting, setDeleting] = useState(false);
-  const { user, signOut, deleteAccount } = useAuth();
+  const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
-
-  const needsPassword = Boolean(
-    user?.providerData?.some((provider) => provider?.providerId === "password"),
-  );
 
   const handleSignOut = async () => {
     close();
     await signOut();
     navigate(PATHS.HOME);
-  };
-
-  const handleOpenDelete = () => {
-    close();
-    setDeletePassword("");
-    setDeleteError(null);
-    openDelete();
-  };
-
-  const handleCloseDelete = () => {
-    if (deleting) return;
-    setDeletePassword("");
-    setDeleteError(null);
-    closeDelete();
-  };
-
-  const handleConfirmDelete = async (event) => {
-    event.preventDefault();
-    if (needsPassword && !deletePassword) {
-      setDeleteError(t("account.delete_password_required"));
-      return;
-    }
-
-    setDeleting(true);
-    setDeleteError(null);
-    try {
-      await deleteAccount(needsPassword ? deletePassword : undefined);
-      setDeletePassword("");
-      closeDelete();
-      notifications.show({
-        message: t("account.delete_success"),
-        color: "green",
-      });
-      navigate(PATHS.HOME);
-    } catch (error) {
-      const code = error?.code ?? "";
-      const raw = String(error?.message ?? "");
-      if (
-        code === "auth/requires-recent-login" ||
-        raw.includes("auth/requires-recent-login")
-      ) {
-        setDeleteError(t("account.delete_reauth_required"));
-      } else if (
-        code === "auth/wrong-password" ||
-        code === "auth/invalid-credential" ||
-        raw.includes("auth/wrong-password") ||
-        raw.includes("auth/invalid-credential")
-      ) {
-        setDeleteError(t("account.delete_wrong_password"));
-      } else {
-        setDeleteError(t("account.delete_failed"));
-      }
-    } finally {
-      setDeleting(false);
-    }
   };
 
   const title = user
@@ -132,97 +62,19 @@ function AccountMenu({ isPhone }) {
         >
           {t("account.about")}
         </Anchor>
-        <Anchor
-          component={Link}
-          to={PATHS.PRIVACY}
-          onClick={close}
-          c="var(--fl-ink)"
-          fw={500}
-          mih={44}
-          display="flex"
-          style={{ alignItems: "center" }}
-        >
-          {t("account.privacy")}
-        </Anchor>
         {user && (
-          <>
-            <Button
-              variant="default"
-              radius="xl"
-              size="md"
-              h={48}
-              onClick={handleSignOut}
-            >
-              {t("nav.sign_out")}
-            </Button>
-            <Button
-              variant="subtle"
-              color="red"
-              radius="xl"
-              size="sm"
-              mt={4}
-              h={44}
-              onClick={handleOpenDelete}
-              data-cy="account-delete-trigger"
-            >
-              {t("account.delete_account")}
-            </Button>
-          </>
+          <Button
+            variant="default"
+            radius="xl"
+            size="md"
+            h={48}
+            onClick={handleSignOut}
+          >
+            {t("nav.sign_out")}
+          </Button>
         )}
       </Stack>
     </Stack>
-  );
-
-  const deleteModal = (
-    <Modal
-      opened={deleteOpened}
-      onClose={handleCloseDelete}
-      title={t("account.delete_title")}
-      centered
-      zIndex={600}
-    >
-      <form onSubmit={handleConfirmDelete}>
-        <Stack gap="md">
-          <Text size="sm">{t("account.delete_warning")}</Text>
-          {needsPassword && (
-            <PasswordInput
-              label={t("account.delete_password_label")}
-              placeholder={t("account.delete_password_placeholder")}
-              value={deletePassword}
-              onChange={(event) => setDeletePassword(event.currentTarget.value)}
-              autoComplete="current-password"
-              required
-              withAsterisk={false}
-              data-cy="account-delete-password"
-            />
-          )}
-          {deleteError && (
-            <Alert color="red" role="alert" data-cy="account-delete-error">
-              {deleteError}
-            </Alert>
-          )}
-          <Group justify="flex-end" gap="sm" mt="xs">
-            <Button
-              variant="default"
-              radius="xl"
-              onClick={handleCloseDelete}
-              disabled={deleting}
-            >
-              {t("account.delete_cancel")}
-            </Button>
-            <Button
-              type="submit"
-              color="red"
-              radius="xl"
-              loading={deleting}
-              data-cy="account-delete-confirm"
-            >
-              {t("account.delete_confirm")}
-            </Button>
-          </Group>
-        </Stack>
-      </form>
-    </Modal>
   );
 
   const trigger = (
@@ -282,39 +134,35 @@ function AccountMenu({ isPhone }) {
         >
           {body}
         </Drawer>
-        {deleteModal}
       </>
     );
   }
 
   return (
-    <>
-      <Popover
-        opened={opened}
-        onChange={(value) => !value && close()}
-        position="bottom-end"
-        width={300}
-        shadow="lg"
-        radius="md"
-        trapFocus
-      >
-        <Popover.Target>{trigger}</Popover.Target>
-        <Popover.Dropdown aria-label={title} p="md">
-          <Stack gap="lg">
-            <div>
-              <Text fw={600}>{title}</Text>
-              {user && (
-                <Text size="sm" c="dimmed">
-                  {user.email}
-                </Text>
-              )}
-            </div>
-            {body}
-          </Stack>
-        </Popover.Dropdown>
-      </Popover>
-      {deleteModal}
-    </>
+    <Popover
+      opened={opened}
+      onChange={(value) => !value && close()}
+      position="bottom-end"
+      width={300}
+      shadow="lg"
+      radius="md"
+      trapFocus
+    >
+      <Popover.Target>{trigger}</Popover.Target>
+      <Popover.Dropdown aria-label={title} p="md">
+        <Stack gap="lg">
+          <div>
+            <Text fw={600}>{title}</Text>
+            {user && (
+              <Text size="sm" c="dimmed">
+                {user.email}
+              </Text>
+            )}
+          </div>
+          {body}
+        </Stack>
+      </Popover.Dropdown>
+    </Popover>
   );
 }
 

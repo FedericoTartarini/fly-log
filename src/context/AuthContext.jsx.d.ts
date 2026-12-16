@@ -6,7 +6,6 @@ export function useAuth(): {
   user: AuthUser;
   loading: boolean;
   signOut: () => Promise<void>;
-  deleteAccount: (password?: string) => Promise<void>;
 };
 
 const AuthProvider: FC<{ children?: ReactNode }>;

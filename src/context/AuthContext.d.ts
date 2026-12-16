@@ -4,7 +4,6 @@ export interface AuthContextValue {
   user: { uid: string } | null;
   loading: boolean;
   signOut: () => Promise<void>;
-  deleteAccount: (password?: string) => Promise<void>;
 }
 
 export const useAuth: () => AuthContextValue;

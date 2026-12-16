@@ -1,6 +1,5 @@
 import { Capacitor } from "@capacitor/core";
 import { App as CapApp } from "@capacitor/app";
-import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { StatusBar, Style } from "@capacitor/status-bar";
 
@@ -61,15 +60,6 @@ export const syncStatusBarTheme = async (
     });
   } catch {
     // StatusBar plugin may not be available in all test/runtime environments.
-  }
-};
-
-export const triggerLightHaptic = async (): Promise<void> => {
-  if (!isNativePlatform()) return;
-  try {
-    await Haptics.impact({ style: ImpactStyle.Light });
-  } catch {
-    // Ignore when haptics are unavailable.
   }
 };
 

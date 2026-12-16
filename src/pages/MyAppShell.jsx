@@ -31,7 +31,6 @@ import AccountMenu from "../components/AccountMenu";
 import AppFooter from "../components/AppFooter";
 import FlightFilters from "../components/FlightFilters.tsx";
 import useFlightStore from "../store.ts";
-import { triggerLightHaptic } from "../utils/nativePlatform.ts";
 import classes from "./MyAppShell.module.css";
 
 const FlightEntryForm = lazy(() => import("../components/FlightEntryForm.tsx"));
@@ -83,10 +82,7 @@ function MyAppShell() {
   const showFilter =
     Boolean(user) && hasFlights && FILTER_PAGES.includes(location.pathname);
 
-  const openAddFlight = () => {
-    void triggerLightHaptic();
-    setAddFlightOpened(true);
-  };
+  const openAddFlight = () => setAddFlightOpened(true);
   const closeAddFlight = () => setAddFlightOpened(false);
 
   return (
@@ -183,9 +179,6 @@ function MyAppShell() {
                   key={key}
                   to={linkTo(to, location.pathname)}
                   className={classes.tab}
-                  onClick={() => {
-                    void triggerLightHaptic();
-                  }}
                 >
                   {createElement(icon, {
                     size: 24,
