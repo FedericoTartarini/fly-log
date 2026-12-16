@@ -35,6 +35,7 @@
     "delete_password_label": "Conferma la tua password",
     "delete_password_placeholder": "Inserisci la tua password",
     "delete_password_required": "Inserisci la password per confermare l'eliminazione dell'account.",
+    "delete_wrong_password": "Password errata. Riprova.",
     "delete_confirm": "Elimina definitivamente",
     "delete_cancel": "Annulla",
     "delete_reauth_required": "Per la tua sicurezza, esci e accedi nuovamente, poi riprova a eliminare l'account.",

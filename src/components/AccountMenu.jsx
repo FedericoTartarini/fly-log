@@ -96,6 +96,13 @@ function AccountMenu({ isPhone }) {
         raw.includes("auth/requires-recent-login")
       ) {
         setDeleteError(t("account.delete_reauth_required"));
+      } else if (
+        code === "auth/wrong-password" ||
+        code === "auth/invalid-credential" ||
+        raw.includes("auth/wrong-password") ||
+        raw.includes("auth/invalid-credential")
+      ) {
+        setDeleteError(t("account.delete_wrong_password"));
       } else {
         setDeleteError(t("account.delete_failed"));
       }

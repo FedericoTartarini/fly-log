@@ -290,24 +290,25 @@ export const deleteCurrentUserAccount = async (
         password,
       );
       await reauthenticateWithCredential(currentUser, credential);
-    } else if (providers.includes("google.com")) {
+    } else {
       const tokenResult = await currentUser.getIdTokenResult();
       const authTimeMs = Date.parse(tokenResult.authTime);
       const isStale =
         Number.isNaN(authTimeMs) ||
         Date.now() - authTimeMs > RECENT_LOGIN_MAX_AGE_MS;
       if (isStale) {
-        if (isNativePlatform()) {
+        if (!isNativePlatform() && providers.includes("google.com")) {
+          await reauthenticateWithPopup(
+            currentUser,
+            googleProvider,
+            browserPopupRedirectResolver,
+          );
+        } else {
           throw createCodedError(
             "auth/requires-recent-login",
             "Please sign out and sign back in before deleting your account.",
           );
         }
-        await reauthenticateWithPopup(
-          currentUser,
-          googleProvider,
-          browserPopupRedirectResolver,
-        );
       }
     }
 

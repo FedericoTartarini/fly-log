@@ -35,6 +35,7 @@
     "delete_password_label": "Confirm your password",
     "delete_password_placeholder": "Enter your password",
     "delete_password_required": "Please enter your password to confirm account deletion.",
+    "delete_wrong_password": "Incorrect password. Please try again.",
     "delete_confirm": "Delete permanently",
     "delete_cancel": "Cancel",
     "delete_reauth_required": "For your security, please sign out and sign back in, then try deleting your account again.",

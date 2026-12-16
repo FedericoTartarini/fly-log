@@ -92,4 +92,29 @@ describe("AccountMenu", () => {
       /sign out and sign back in/i,
     );
   });
+
+  it("shows a wrong-password error when password re-authentication fails", async () => {
+    const user = userEvent.setup();
+    const badPwErr = new Error("auth/invalid-credential: Invalid credential");
+    badPwErr.code = "auth/invalid-credential";
+    authMocks.deleteAccount.mockRejectedValue(badPwErr);
+
+    renderMenu(true);
+
+    await user.click(screen.getByRole("button", { name: /account menu/i }));
+    await user.click(
+      await screen.findByRole("button", { name: /delete account/i }),
+    );
+    await user.type(
+      await screen.findByLabelText(/confirm your password/i),
+      "wrongpw",
+    );
+    await user.click(
+      screen.getByRole("button", { name: /delete permanently/i }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /incorrect password/i,
+    );
+  });
 });

@@ -53,7 +53,7 @@ const LanguageSwitcher = () => {
       middlewares={{ flip: true, shift: false }}
       onOptionSubmit={handleChange}
     >
-      <Combobox.Target>
+      <Combobox.Target targetType="button">
         <InputBase
           id={labelId}
           component="button"
@@ -61,6 +61,7 @@ const LanguageSwitcher = () => {
           label={t("language")}
           size="md"
           pointer
+          aria-expanded={combobox.dropdownOpened}
           rightSection={<Combobox.Chevron />}
           rightSectionPointerEvents="none"
           onClick={() => combobox.toggleDropdown()}
