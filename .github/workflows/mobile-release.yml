@@ -8,6 +8,7 @@ on:
   push:
     tags:
       - "mobile-v*"
+      - "mobile-dryrun-*"
   workflow_dispatch:
     inputs:
       platforms:
@@ -96,7 +97,7 @@ jobs:
           npx cap sync android
 
       - name: Decode Android upload keystore
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !startsWith(github.ref_name, 'mobile-dryrun-') }}
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
@@ -109,7 +110,7 @@ jobs:
       - name: Build Android App Bundle (.aab)
         working-directory: android
         env:
-          ANDROID_KEYSTORE_PATH: ${{ inputs.dry_run && '' || format('{0}/upload-keystore.jks', runner.temp) }}
+          ANDROID_KEYSTORE_PATH: ${{ (inputs.dry_run || startsWith(github.ref_name, 'mobile-dryrun-')) && '' || format('{0}/upload-keystore.jks', runner.temp) }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -125,7 +126,7 @@ jobs:
           retention-days: 14
 
       - name: Upload to Google Play
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !startsWith(github.ref_name, 'mobile-dryrun-') }}
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
@@ -184,7 +185,7 @@ jobs:
           npx cap sync ios
 
       - name: Dry-run simulator build (unsigned)
-        if: ${{ inputs.dry_run }}
+        if: ${{ inputs.dry_run || startsWith(github.ref_name, 'mobile-dryrun-') }}
         run: |
           xcodebuild \
             -project ios/App/App.xcodeproj \
@@ -195,7 +196,7 @@ jobs:
             build
 
       - name: Install Apple signing certificate and provisioning profile
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !startsWith(github.ref_name, 'mobile-dryrun-') }}
         env:
           APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
@@ -227,7 +228,7 @@ jobs:
           echo "PROFILE_NAME=${PROFILE_NAME}" >> "$GITHUB_ENV"
 
       - name: Archive and export signed .ipa
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !startsWith(github.ref_name, 'mobile-dryrun-') }}
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
@@ -268,7 +269,7 @@ jobs:
             -exportPath "$RUNNER_TEMP/export"
 
       - name: Upload .ipa to TestFlight
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !startsWith(github.ref_name, 'mobile-dryrun-') }}
         env:
           APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
