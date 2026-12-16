@@ -133,4 +133,33 @@ describe("flight-status function", () => {
     expect(result.statusCode).toBe(403);
     expect(JSON.stringify(result)).not.toContain("test-key");
   });
+
+  it("answers OPTIONS preflight with CORS headers for Capacitor native origins", async () => {
+    const iosPreflight = await handler({
+      httpMethod: "OPTIONS",
+      headers: { origin: "capacitor://localhost" },
+    });
+    expect(iosPreflight.statusCode).toBe(204);
+    expect(iosPreflight.headers["access-control-allow-origin"]).toBe(
+      "capacitor://localhost",
+    );
+
+    const androidPreflight = await handler({
+      httpMethod: "OPTIONS",
+      headers: { origin: "https://localhost" },
+    });
+    expect(androidPreflight.statusCode).toBe(204);
+    expect(androidPreflight.headers["access-control-allow-origin"]).toBe(
+      "https://localhost",
+    );
+  });
+
+  it("omits CORS allow-origin header for untrusted origins", async () => {
+    const preflight = await handler({
+      httpMethod: "OPTIONS",
+      headers: { origin: "https://evil.example.com" },
+    });
+    expect(preflight.statusCode).toBe(204);
+    expect(preflight.headers["access-control-allow-origin"]).toBeUndefined();
+  });
 });

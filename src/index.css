@@ -1,3 +1,15 @@
+/* Safe-area tokens resolve to 0px on desktop/standard browsers and adapt to
+   iOS notch / Dynamic Island and Android edge-to-edge bars when viewport-fit=cover. */
+:root {
+  --fl-safe-top: env(safe-area-inset-top, 0px);
+  --fl-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html.fl-native,
+html.fl-native body {
+  overscroll-behavior-y: none;
+}
+
 /* Cards and panels use the surface colour (Mantine's "body"), and sit on the
    page colour. Both are tokens from src/theme.js. */
 body {

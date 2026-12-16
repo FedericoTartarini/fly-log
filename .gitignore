@@ -32,3 +32,14 @@ deno.lock
 # Cypress run output
 cypress/screenshots
 cypress/videos
+
+# Mobile signing keys, provisioning profiles, and local exports
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+*.ipa
+*.xcarchive
+android/app/google-services.json
+ios/App/App/GoogleService-Info.plist

@@ -87,8 +87,15 @@ function MyAppShell() {
 
   return (
     <AppShell
-      header={{ height: HEADER_HEIGHT, collapsed: !pinned, offset: false }}
-      footer={{ height: TAB_BAR_HEIGHT, collapsed: !showTabs }}
+      header={{
+        height: `calc(${rem(HEADER_HEIGHT)} + var(--fl-safe-top))`,
+        collapsed: !pinned,
+        offset: false,
+      }}
+      footer={{
+        height: `calc(${rem(TAB_BAR_HEIGHT)} + var(--fl-safe-bottom))`,
+        collapsed: !showTabs,
+      }}
       transitionDuration={220}
       transitionTimingFunction="ease"
     >
@@ -96,7 +103,7 @@ function MyAppShell() {
       <a href="#main-content" className={classes.skipLink}>
         {t("nav.skip_to_content")}
       </a>
-      <AppShell.Header zIndex={400}>
+      <AppShell.Header zIndex={400} pt="var(--fl-safe-top)">
         <Container size="lg" h="100%" px="md">
           <Group h="100%" gap="sm" wrap="nowrap">
             <Group
@@ -183,7 +190,12 @@ function MyAppShell() {
               ))}
             </nav>
           </AppShell.Footer>
-          <Affix position={{ bottom: TAB_BAR_HEIGHT + 18, right: 16 }}>
+          <Affix
+            position={{
+              bottom: `calc(${rem(TAB_BAR_HEIGHT + 18)} + var(--fl-safe-bottom))`,
+              right: 16,
+            }}
+          >
             <ActionIcon
               size={56}
               radius="xl"
@@ -206,7 +218,7 @@ function MyAppShell() {
         fullScreen={isPhone}
         classNames={{
           content: `${classes.formModal} ${classes.formContent}`,
-          header: classes.formModal,
+          header: `${classes.formModal} ${isPhone ? classes.formHeaderPhone : ""}`,
           body: classes.formBody,
         }}
       >
@@ -226,7 +238,7 @@ function MyAppShell() {
       <AppShell.Main
         id="main-content"
         tabIndex={-1}
-        pt={`calc(${rem(HEADER_HEIGHT)} + var(--mantine-spacing-md))`}
+        pt={`calc(${rem(HEADER_HEIGHT)} + var(--fl-safe-top) + var(--mantine-spacing-md))`}
       >
         <Container size="lg" p={0}>
           {/* Route chunks suspend here rather than at the router, so the

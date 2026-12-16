@@ -20,7 +20,7 @@ try {
 }
 
 export default defineConfig([
-  globalIgnores(["dist", ".netlify"]),
+  globalIgnores(["dist", "dist-ssr", ".netlify", "ios", "android"]),
   {
     files: ["**/*.{js,jsx}"],
     extends: [

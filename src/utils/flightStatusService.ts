@@ -1,6 +1,7 @@
 import { toCalendarDay } from "./dateUtils";
 import { getAppCheckToken } from "../firebaseClient";
 import { updateFlightForUser } from "./flightService";
+import { getApiBaseUrl } from "./nativePlatform";
 import type { enhancedFlight } from "../types/enhancedFlight";
 
 type FlightLeg = {
@@ -64,7 +65,7 @@ export async function checkFlightStatus(
 
   const flightNumber = `${flight.airline_iata}${flight.flight_number}`;
   const response = await fetch(
-    `/.netlify/functions/flight-status?flightNumber=${encodeURIComponent(flightNumber)}&date=${encodeURIComponent(date)}`,
+    `${getApiBaseUrl()}/.netlify/functions/flight-status?flightNumber=${encodeURIComponent(flightNumber)}&date=${encodeURIComponent(date)}`,
     { headers: { "X-Firebase-AppCheck": appCheckToken } },
   );
 

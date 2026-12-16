@@ -138,7 +138,7 @@
 /* On phones it becomes a sheet from the bottom, clear of the status bar. */
 @media (max-width: 53.74em) {
   .sheetInner {
-    padding: 48px 0 0;
+    padding: max(48px, calc(16px + var(--fl-safe-top))) 0 0;
     align-items: flex-end;
     transition: transform 200ms ease;
   }

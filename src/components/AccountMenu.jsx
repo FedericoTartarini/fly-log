@@ -120,7 +120,15 @@ function AccountMenu({ isPhone }) {
             </>
           }
           styles={{
-            content: { borderRadius: "20px 20px 0 0" },
+            content: {
+              borderRadius: "20px 20px 0 0",
+              height: "auto",
+              maxHeight: "calc(100dvh - var(--fl-safe-top) - 16px)",
+            },
+            body: {
+              paddingBottom:
+                "calc(var(--mantine-spacing-md) + var(--fl-safe-bottom))",
+            },
             title: { fontSize: 18, fontWeight: 600 },
           }}
         >

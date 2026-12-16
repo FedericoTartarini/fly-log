@@ -15,6 +15,8 @@ import "./index.css";
 import i18n, { i18nReady } from "./i18n";
 import App from "./App.jsx";
 import routes from "./routes.jsx";
+import useFlightStore from "./store.ts";
+import { initNativeApp, isNativePlatform } from "./utils/nativePlatform.ts";
 
 const router = createBrowserRouter(routes);
 const app = (
@@ -61,8 +63,28 @@ window.addEventListener("vite:preloadError", (event) => {
   window.location.reload();
 });
 
-// Register service worker in production to enable offline caching.
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+// Wire up Capacitor status bar, splash screen, and Android back button when
+// running inside the native shell (no-op in browsers).
+initNativeApp(() => {
+  if (useFlightStore.getState().addFlightOpened) {
+    useFlightStore.getState().setAddFlightOpened(false);
+    return true;
+  }
+  const historyIndex =
+    typeof window.history.state?.idx === "number"
+      ? window.history.state.idx
+      : 0;
+  if (historyIndex > 0) {
+    router.navigate(-1);
+    return true;
+  }
+  return false;
+});
+
+// Register service worker in production web builds to enable offline caching.
+// Native Capacitor bundles already ship local assets, and iOS WKWebView does
+// not support Service Workers on the capacitor:// scheme.
+if (import.meta.env.PROD && !isNativePlatform() && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     let hasRefreshedForNewWorker = false;
 
