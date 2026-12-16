@@ -4,6 +4,7 @@ import { Navigate } from "react-router-dom";
 const FlightsStats = lazy(() => import("./pages/FlightsStats.jsx"));
 const AllStats = lazy(() => import("./pages/AllStats.jsx"));
 const About = lazy(() => import("./pages/About.jsx"));
+const Privacy = lazy(() => import("./pages/Privacy.jsx"));
 const Changelog = lazy(() => import("./pages/Changelog.jsx"));
 const Flights = lazy(() => import("./pages/Flights.jsx"));
 const WorldTour = lazy(() => import("./pages/WorldTour.jsx"));
@@ -46,6 +47,10 @@ const routes = [
       {
         path: PATHS.ABOUT,
         element: <About />,
+      },
+      {
+        path: PATHS.PRIVACY,
+        element: <Privacy />,
       },
       {
         path: PATHS.CHANGELOG,

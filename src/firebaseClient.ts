@@ -14,10 +14,14 @@ import {
   browserPopupRedirectResolver,
   connectAuthEmulator,
   GoogleAuthProvider,
+  EmailAuthProvider,
   signInWithPopup,
   getAdditionalUserInfo,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
+  deleteUser,
   signOut as fbSignOut,
   onAuthStateChanged as fbOnAuthStateChanged,
 } from "firebase/auth";
@@ -29,6 +33,7 @@ import {
   collection,
   addDoc,
   doc,
+  getDocs,
   serverTimestamp,
   Timestamp,
   writeBatch,
@@ -39,6 +44,7 @@ import {
   derivedFieldsForWrite,
   type FlightCore,
 } from "./utils/flightEnrichment";
+import { isNativePlatform } from "./utils/nativePlatform";
 
 // Read Vite env vars from import.meta.env (or process.env in tests).
 const getEnv = (key: string, fallback = ""): string => {
@@ -242,6 +248,88 @@ export const signUpWithEmail = async (email: string, password: string) => {
 export const signOutUser = async () => {
   if (!auth) throw new Error("Firebase not initialized");
   return fbSignOut(auth);
+};
+
+const RECENT_LOGIN_MAX_AGE_MS = 4 * 60 * 1000;
+
+const createCodedError = (code: string, message: string): Error => {
+  const err = new Error(`${code}: ${message}`) as Error & { code?: string };
+  err.code = code;
+  return err;
+};
+
+/**
+ * Permanently deletes all Firestore flight records owned by the currently
+ * signed-in user and removes their Firebase Auth account.
+ *
+ * Re-authenticates before touching Firestore so we never delete flight records
+ * if Firebase would reject deleteUser() with auth/requires-recent-login.
+ */
+export const deleteCurrentUserAccount = async (
+  password?: string,
+): Promise<void> => {
+  if (!auth || !firestore) throw new Error("Firebase not initialized");
+  const currentUser = auth.currentUser;
+  if (!currentUser) {
+    throw createCodedError("auth/no-current-user", "No signed-in user.");
+  }
+
+  try {
+    const providers = currentUser.providerData.map((p) => p.providerId);
+    const hasPasswordProvider = providers.includes("password");
+
+    if (hasPasswordProvider && currentUser.email) {
+      if (!password) {
+        throw createCodedError(
+          "auth/missing-password",
+          "Password confirmation is required.",
+        );
+      }
+      const credential = EmailAuthProvider.credential(
+        currentUser.email,
+        password,
+      );
+      await reauthenticateWithCredential(currentUser, credential);
+    } else if (providers.includes("google.com")) {
+      const tokenResult = await currentUser.getIdTokenResult();
+      const authTimeMs = Date.parse(tokenResult.authTime);
+      const isStale =
+        Number.isNaN(authTimeMs) ||
+        Date.now() - authTimeMs > RECENT_LOGIN_MAX_AGE_MS;
+      if (isStale) {
+        if (isNativePlatform()) {
+          throw createCodedError(
+            "auth/requires-recent-login",
+            "Please sign out and sign back in before deleting your account.",
+          );
+        }
+        await reauthenticateWithPopup(
+          currentUser,
+          googleProvider,
+          browserPopupRedirectResolver,
+        );
+      }
+    }
+
+    const recordsCol = collection(firestore, "flights", currentUser.uid, "records");
+    const snapshot = await getDocs(recordsCol);
+    const docs = snapshot.docs;
+    const chunkSize = 450;
+
+    for (let i = 0; i < docs.length; i += chunkSize) {
+      const batch = writeBatch(firestore);
+      for (const recordDoc of docs.slice(i, i + chunkSize)) {
+        batch.delete(recordDoc.ref);
+      }
+      await batch.commit();
+    }
+
+    await deleteUser(currentUser);
+  } catch (err: unknown) {
+    console.error("deleteCurrentUserAccount error:", err);
+    const { code, message } = getFirebaseErrorInfo(err);
+    throw createCodedError(code, message);
+  }
 };
 
 export const onAuthStateChanged = (cb: (user: User | null) => void) => {

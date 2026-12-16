@@ -36,6 +36,7 @@ export const PATHS = {
   ADD_FLIGHT: "/add-flight",
   EDIT_FLIGHT: "/edit-flight/:id",
   ABOUT: "/about",
+  PRIVACY: "/privacy",
   CHANGELOG: "/changelog",
   LOGIN: "/login",
   // Add more paths as needed

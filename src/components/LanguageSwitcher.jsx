@@ -1,5 +1,5 @@
-import React from "react";
-import { Select } from "@mantine/core";
+import React, { useId } from "react";
+import { Combobox, InputBase, useCombobox } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 
 const LANGUAGE_OPTIONS = [
@@ -21,10 +21,18 @@ const normalizeLanguage = (i18n) => {
   return match ? match.value : LANGUAGE_OPTIONS[0].value;
 };
 
+// Uses a button-backed Combobox instead of Mantine's <Select> (<input>) so
+// tapping it inside the mobile bottom Drawer never triggers iOS WKWebView's
+// text-input focus scroll or scrollIntoView viewport jump.
 const LanguageSwitcher = () => {
   const { i18n, t } = useTranslation();
+  const labelId = useId();
+  const combobox = useCombobox();
 
   const value = normalizeLanguage(i18n);
+  const selected =
+    LANGUAGE_OPTIONS.find((option) => option.value === value) ??
+    LANGUAGE_OPTIONS[0];
 
   const handleChange = (val) => {
     if (!val) return;
@@ -34,41 +42,72 @@ const LanguageSwitcher = () => {
     } catch {
       // ignore
     }
+    combobox.closeDropdown();
   };
 
-  const renderOption = ({ option, checked }) => (
-    <div
-      data-cy={`language-option-${option.value}`}
-      style={{ display: "flex", alignItems: "center", padding: 4 }}
-    >
-      {option.label}
-      {checked && (
-        <span style={{ marginLeft: "auto", color: "#2ecc40", fontWeight: 700 }}>
-          &#10003;
-        </span>
-      )}
-    </div>
-  );
-
   return (
-    <Select
-      label={t("language")}
-      size="md"
-      value={value}
-      onChange={handleChange}
-      data={LANGUAGE_OPTIONS}
-      renderOption={renderOption}
+    <Combobox
+      store={combobox}
       withinPortal={false}
-      position="bottom"
-      styles={() => ({
-        label: { fontWeight: 600 },
-        input: { minHeight: 44 },
-        dropdown: {
-          zIndex: 10_000,
-        },
-      })}
-      data-cy="language-select"
-    />
+      position="top-start"
+      middlewares={{ flip: true, shift: false }}
+      onOptionSubmit={handleChange}
+    >
+      <Combobox.Target>
+        <InputBase
+          id={labelId}
+          component="button"
+          type="button"
+          label={t("language")}
+          size="md"
+          pointer
+          rightSection={<Combobox.Chevron />}
+          rightSectionPointerEvents="none"
+          onClick={() => combobox.toggleDropdown()}
+          styles={{
+            label: { fontWeight: 600 },
+            input: {
+              minHeight: 44,
+              display: "flex",
+              alignItems: "center",
+              textAlign: "left",
+            },
+          }}
+          data-cy="language-select"
+        >
+          {selected.label}
+        </InputBase>
+      </Combobox.Target>
+
+      <Combobox.Dropdown style={{ zIndex: 10_000 }}>
+        <Combobox.Options>
+          {LANGUAGE_OPTIONS.map((option) => {
+            const checked = option.value === value;
+            return (
+              <Combobox.Option value={option.value} key={option.value}>
+                <div
+                  data-cy={`language-option-${option.value}`}
+                  style={{ display: "flex", alignItems: "center", padding: 4 }}
+                >
+                  {option.label}
+                  {checked && (
+                    <span
+                      style={{
+                        marginLeft: "auto",
+                        color: "#2ecc40",
+                        fontWeight: 700,
+                      }}
+                    >
+                      &#10003;
+                    </span>
+                  )}
+                </div>
+              </Combobox.Option>
+            );
+          })}
+        </Combobox.Options>
+      </Combobox.Dropdown>
+    </Combobox>
   );
 };
 

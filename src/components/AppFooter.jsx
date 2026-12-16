@@ -32,6 +32,12 @@ const AppFooter = () => {
           <Text size="sm" c="dimmed">
             &middot;
           </Text>
+          <Anchor component={Link} to={PATHS.PRIVACY} size="sm" c="dimmed">
+            {t("privacy.link")}
+          </Anchor>
+          <Text size="sm" c="dimmed">
+            &middot;
+          </Text>
           <Anchor component={Link} to={PATHS.CHANGELOG} size="sm" c="dimmed">
             {t("changelog.link")}
           </Anchor>

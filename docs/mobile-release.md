@@ -81,10 +81,10 @@ Personal Google Play accounts require **at least 12 opted-in testers continuousl
 
 Before submitting FlyLog for public App Store / Google Play review (not required to test Phase 1 locally or on internal tracks):
 
-- [ ] **Native Google Sign-In + Sign in with Apple**: Replace `signInWithPopup` on native (`src/firebaseClient.ts`) with `@capacitor-firebase/authentication`, and add **Sign in with Apple** (mandatory under Apple Guideline 4.8 whenever third-party login is offered).
-- [ ] **In-App Account Deletion**: Add a "Delete Account" flow in `src/components/AccountMenu.jsx` that deletes the user's Firestore flights and Firebase Auth account (mandatory under Apple Guideline 5.1.1(v) and Google Play policy).
+- [x] **In-App Account Deletion**: Implemented in `src/components/AccountMenu.jsx` and `src/firebaseClient.ts` (`deleteCurrentUserAccount`) to remove all user Firestore flights and delete the Firebase Auth account (with password/recent-login re-authentication).
+- [x] **Privacy Policy URL**: Added `/privacy` (`src/pages/Privacy.jsx`), linked from both the footer and Account menu; complete App Store Privacy Nutrition Labels + Google Play Data Safety form when submitting.
+- [ ] **Native Google Sign-In + Sign in with Apple** *(or email-only v1)*: Replace `signInWithPopup` on native (`src/firebaseClient.ts`) with `@capacitor-firebase/authentication` and add **Sign in with Apple** (mandatory under Apple Guideline 4.8 whenever third-party login is offered), or hide Google Sign-In on native for v1.
 - [ ] **Native Firebase App Check**: Wire iOS App Attest / Android Play Integrity on native so AI flight parsing and flight status checks do not rely on web reCAPTCHA.
-- [ ] **Privacy Policy URL**: Publish `/privacy` (or link a hosted policy) and complete App Store Privacy Nutrition Labels + Google Play Data Safety form.
 
 ## Porting This Setup to Sports Heat Tool & Comfort Tool
 
