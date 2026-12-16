@@ -345,7 +345,15 @@ const FlightFilters: React.FC<{ isPhone: boolean }> = ({ isPhone }) => {
       >
         <Drawer.Overlay />
         <Drawer.Content
-          style={isPhone ? { borderRadius: "20px 20px 0 0" } : undefined}
+          style={
+            isPhone
+              ? {
+                  borderRadius: "20px 20px 0 0",
+                  height: "auto",
+                  maxHeight: "calc(100dvh - var(--fl-safe-top) - 16px)",
+                }
+              : undefined
+          }
         >
           {/* Mantine has no swipe to close, so a downward drag on the
               sheet's header closes it. */}

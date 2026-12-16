@@ -85,6 +85,8 @@ export const initNativeApp = (
     return () => {};
   }
 
+  document.documentElement.classList.add("fl-native");
+
   const readScheme = (): "light" | "dark" =>
     document.documentElement.getAttribute("data-mantine-color-scheme") ===
     "dark"
@@ -120,6 +122,7 @@ export const initNativeApp = (
     .catch(() => {});
 
   return () => {
+    document.documentElement.classList.remove("fl-native");
     observer.disconnect();
     void backListenerHandle?.remove();
   };

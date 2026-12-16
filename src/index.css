@@ -5,8 +5,8 @@
   --fl-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-html,
-body {
+html.fl-native,
+html.fl-native body {
   overscroll-behavior-y: none;
 }
 
