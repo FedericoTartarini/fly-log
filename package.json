@@ -1,13 +1,17 @@
 {
   "name": "fly-log",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "dev:netlify": "npx netlify-cli dev --functions netlify/functions",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "cap:sync": "npm run build && npx cap sync",
+    "cap:ios": "npm run build && npx cap sync ios && npx cap open ios",
+    "cap:android": "npm run build && npx cap sync android && npx cap open android",
+    "mobile:version": "node scripts/sync-mobile-version.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "vitest": "vitest run",
@@ -18,6 +22,11 @@
     "test:e2e:emulator": "npx --yes firebase-tools emulators:exec --only auth,firestore --project demo-fly-log \"node scripts/seed-emulator.mjs && cypress run\""
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@mantine/core": "^8.3.6",
@@ -44,6 +53,10 @@
     "zustand": "^5.0.7"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
     "@eslint/js": "^9.30.1",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.6.4",
