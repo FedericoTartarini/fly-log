@@ -29,7 +29,11 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   // Cache Firebase module functions after lazy import to avoid re-imports.
-  const firebaseRef = useRef({ onAuthStateChanged: null, signOutUser: null });
+  const firebaseRef = useRef({
+    onAuthStateChanged: null,
+    signOutUser: null,
+    deleteCurrentUserAccount: null,
+  });
 
   useEffect(() => {
     let mounted = true;
@@ -44,6 +48,7 @@ const AuthProvider = ({ children }) => {
         firebaseRef.current = {
           onAuthStateChanged: firebase.onAuthStateChanged,
           signOutUser: firebase.signOutUser,
+          deleteCurrentUserAccount: firebase.deleteCurrentUserAccount,
         };
 
         unsubscribe = firebase.onAuthStateChanged((firebaseUser) => {
@@ -96,10 +101,26 @@ const AuthProvider = ({ children }) => {
     }
   };
 
+  const deleteAccount = async (password) => {
+    try {
+      if (!firebaseRef.current.deleteCurrentUserAccount) {
+        const firebase = await import("../firebaseClient");
+        firebaseRef.current.deleteCurrentUserAccount =
+          firebase.deleteCurrentUserAccount;
+      }
+
+      return await firebaseRef.current.deleteCurrentUserAccount(password);
+    } catch (error) {
+      console.error("Firebase deleteAccount failed:", error);
+      throw error;
+    }
+  };
+
   const value = {
     user,
     loading, // Expose loading state
     signOut,
+    deleteAccount,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
