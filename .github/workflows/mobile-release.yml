@@ -105,12 +105,13 @@ jobs:
             echo "::error::Missing ANDROID_KEYSTORE_BASE64 secret. Use dry_run=true to test builds without signing."
             exit 1
           fi
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
+          KEYSTORE_FILE="$RUNNER_TEMP/upload-keystore.jks"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+          echo "ANDROID_KEYSTORE_PATH=${KEYSTORE_FILE}" >> "$GITHUB_ENV"
 
       - name: Build Android App Bundle (.aab)
         working-directory: android
         env:
-          ANDROID_KEYSTORE_PATH: ${{ (inputs.dry_run || startsWith(github.ref_name, 'mobile-dryrun-')) && '' || format('{0}/upload-keystore.jks', runner.temp) }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
