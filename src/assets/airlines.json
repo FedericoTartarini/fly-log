@@ -2913,7 +2913,7 @@
   },
   {
     "name": "Nesma Airlines",
-    "icao": "NMA",
+    "icao": null,
     "iata": "NE",
     "icon": "https://pics.avs.io/200/200/NE@2x.png",
     "logo": "NE.png"
@@ -4957,7 +4957,7 @@
   },
   {
     "name": "Air Incheon",
-    "icao": "AIH",
+    "icao": null,
     "iata": "KJ",
     "icon": "https://pics.avs.io/200/200/KJ@2x.png",
     "logo": "KJ.png"

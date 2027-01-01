@@ -281,7 +281,7 @@
   {
     "iata": "ACA",
     "airport_name": "General Juan N. Álvarez International Airport",
-    "city": "Acapulco de Juárez",
+    "city": "Acapulco",
     "country": "Mexico",
     "lat": 16.757126,
     "lon": -99.753113,
@@ -758,7 +758,7 @@
   {
     "iata": "AGU",
     "airport_name": "Aguascalientes International Airport",
-    "city": "Aguascalientes City",
+    "city": "Aguascalientes",
     "country": "Mexico",
     "lat": 21.699589,
     "lon": -102.318372,
@@ -814,8 +814,8 @@
     "airport_name": "Ahe Airport",
     "city": "Ahe Atoll",
     "country": "French Polynesia",
-    "lat": -14.428099632263184,
-    "lon": -146.2570037841797,
+    "lat": -14.4281,
+    "lon": -146.257004,
     "iso_country": "PF"
   },
   {
@@ -1507,8 +1507,8 @@
     "airport_name": "Naples Municipal Airport",
     "city": "Naples",
     "country": "United States",
-    "lat": 26.1525993347,
-    "lon": -81.7752990723,
+    "lat": 26.152599,
+    "lon": -81.775299,
     "iso_country": "US"
   },
   {
@@ -1813,8 +1813,8 @@
     "airport_name": "Yamoussoukro International Airport",
     "city": "Yamoussoukro",
     "country": "Côte d'Ivoire",
-    "lat": 6.90317,
-    "lon": -5.36558,
+    "lat": 6.903143,
+    "lon": -5.366098,
     "iso_country": "CI"
   },
   {
@@ -2056,8 +2056,8 @@
     "airport_name": "Hiva Oa-Atuona Airport",
     "city": "Atuona",
     "country": "French Polynesia",
-    "lat": -9.76879024506,
-    "lon": -139.011001587,
+    "lat": -9.765939,
+    "lon": -139.009715,
     "iso_country": "PF"
   },
   {
@@ -2117,7 +2117,7 @@
   {
     "iata": "AVI",
     "airport_name": "Máximo Gómez Airport",
-    "city": "Ciego de Ávila",
+    "city": "Ciro Redondo",
     "country": "Cuba",
     "lat": 22.0271,
     "lon": -78.789597,
@@ -2281,8 +2281,8 @@
     "airport_name": "Arutua Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -15.248299598693848,
-    "lon": -146.61700439453125,
+    "lat": -15.2483,
+    "lon": -146.617004,
     "iso_country": "PF"
   },
   {
@@ -3647,7 +3647,7 @@
   {
     "iata": "BJX",
     "airport_name": "Guanajuato International Airport",
-    "city": "León de Los Aldama",
+    "city": "León",
     "country": "Mexico",
     "lat": 20.992695,
     "lon": -101.480284,
@@ -4099,8 +4099,8 @@
     "airport_name": "Bora Bora Airport",
     "city": "Bora Bora",
     "country": "French Polynesia",
-    "lat": -16.444400787353516,
-    "lon": -151.75100708007812,
+    "lat": -16.444401,
+    "lon": -151.751007,
     "iso_country": "PF"
   },
   {
@@ -6940,7 +6940,7 @@
   },
   {
     "iata": "COS",
-    "airport_name": "City of Colorado Springs Municipal Airport",
+    "airport_name": "Colorado Springs Airport",
     "city": "Colorado Springs",
     "country": "United States",
     "lat": 38.805801,
@@ -6986,7 +6986,7 @@
   {
     "iata": "CPE",
     "airport_name": "Ingeniero Alberto Acuña Ongay International Airport",
-    "city": "San Francisco de Campeche",
+    "city": "Campeche",
     "country": "Mexico",
     "lat": 19.815969,
     "lon": -90.500125,
@@ -7454,7 +7454,7 @@
   {
     "iata": "CUN",
     "airport_name": "Cancún International Airport",
-    "city": "Cancun",
+    "city": "Cancún",
     "country": "Mexico",
     "lat": 21.040817,
     "lon": -86.87347,
@@ -8291,7 +8291,7 @@
   {
     "iata": "DGO",
     "airport_name": "General Guadalupe Victoria International Airport",
-    "city": "Victoria de Durango",
+    "city": "Durango",
     "country": "Mexico",
     "lat": 24.125468,
     "lon": -104.527938,
@@ -8482,8 +8482,8 @@
     "airport_name": "Djerba Zarzis International Airport",
     "city": "Djerba",
     "country": "Tunisia",
-    "lat": 33.873719,
-    "lon": 10.7773,
+    "lat": 33.875495,
+    "lon": 10.777084,
     "iso_country": "TN"
   },
   {
@@ -9369,6 +9369,15 @@
     "iso_country": "US"
   },
   {
+    "iata": "EAX",
+    "airport_name": "Eduard Alexander Gummels Airport",
+    "city": "Kwatta",
+    "country": "Suriname",
+    "lat": 5.863807,
+    "lon": -55.189504,
+    "iso_country": "SR"
+  },
+  {
     "iata": "EBA",
     "airport_name": "Marina di Campo Airport",
     "city": "Campo nell'Elba",
@@ -9596,7 +9605,7 @@
   {
     "iata": "EGE",
     "airport_name": "Eagle County Regional Airport",
-    "city": "Eagle-Vail",
+    "city": "Vail",
     "country": "United States",
     "lat": 39.64260101,
     "lon": -106.9179993,
@@ -9619,6 +9628,15 @@
     "lat": 30.65040016,
     "lon": -86.52290344,
     "iso_country": "US"
+  },
+  {
+    "iata": "EGL",
+    "airport_name": "Negele Borena Geda Airport",
+    "city": "Negele Boran",
+    "country": "Ethiopia",
+    "lat": 5.2897,
+    "lon": 39.7023,
+    "iso_country": "ET"
   },
   {
     "iata": "EGO",
@@ -10325,7 +10343,7 @@
   {
     "iata": "ETR",
     "airport_name": "Santa Rosa - Artillery Colonel Victor Larrea International Airport",
-    "city": "Machala",
+    "city": "Santa Rosa",
     "country": "Ecuador",
     "lat": -3.441986,
     "lon": -79.996957,
@@ -10579,8 +10597,8 @@
     "airport_name": "Fakarava Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -16.054100036621094,
-    "lon": -145.65699768066406,
+    "lat": -16.054697,
+    "lon": -145.657934,
     "iso_country": "PF"
   },
   {
@@ -11119,8 +11137,8 @@
     "airport_name": "Pinto Martins International Airport",
     "city": "Fortaleza",
     "country": "Brazil",
-    "lat": -3.775833,
-    "lon": -38.532222,
+    "lat": -3.776177,
+    "lon": -38.533197,
     "iso_country": "BR"
   },
   {
@@ -12271,8 +12289,8 @@
     "airport_name": "Totegegie Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -23.07990074157715,
-    "lon": -134.88999938964844,
+    "lat": -23.079901,
+    "lon": -134.889999,
     "iso_country": "PF"
   },
   {
@@ -13420,11 +13438,11 @@
   },
   {
     "iata": "HET",
-    "airport_name": "Hohhot Baita International Airport",
+    "airport_name": "Hohhot Shengle International Airport",
     "city": "Hohhot",
     "country": "China",
-    "lat": 40.849658,
-    "lon": 111.824598,
+    "lat": 40.479722,
+    "lon": 111.573056,
     "iso_country": "CN"
   },
   {
@@ -14287,8 +14305,8 @@
     "airport_name": "Chita-Kadala International Airport",
     "city": "Chita",
     "country": "Russia",
-    "lat": 52.024841,
-    "lon": 113.305839,
+    "lat": 52.026193,
+    "lon": 113.305056,
     "iso_country": "RU"
   },
   {
@@ -15277,8 +15295,8 @@
     "airport_name": "Innsbruck Airport",
     "city": "Innsbruck",
     "country": "Austria",
-    "lat": 47.260201,
-    "lon": 11.344,
+    "lat": 47.260278,
+    "lon": 11.343889,
     "iso_country": "AT"
   },
   {
@@ -18243,6 +18261,15 @@
     "iso_country": "KZ"
   },
   {
+    "iata": "KSQ",
+    "airport_name": "Karshi Airport",
+    "city": "Karshi",
+    "country": "Uzbekistan",
+    "lat": 38.802246,
+    "lon": 65.773068,
+    "iso_country": "UZ"
+  },
+  {
     "iata": "KSU",
     "airport_name": "Kristiansund Airport, Kvernberget",
     "city": "Kvernberget",
@@ -19073,7 +19100,7 @@
   {
     "iata": "LCG",
     "airport_name": "A Coruña Airport",
-    "city": "Culleredo",
+    "city": "A Coruña",
     "country": "Spain",
     "lat": 43.302101,
     "lon": -8.37726,
@@ -20349,6 +20376,15 @@
     "iso_country": "MN"
   },
   {
+    "iata": "LTJ",
+    "airport_name": "Bayingolin Luntai Airport",
+    "city": "Luntai, Bayingolin",
+    "country": "China",
+    "lat": 41.58505,
+    "lon": 84.278889,
+    "iso_country": "CN"
+  },
+  {
     "iata": "LTK",
     "airport_name": "Latakia International Airport",
     "city": "Latakia",
@@ -20918,7 +20954,7 @@
   {
     "iata": "MAM",
     "airport_name": "General Servando Canales International Airport",
-    "city": "Heroica Matamoros",
+    "city": "Matamoros",
     "country": "Mexico",
     "lat": 25.7698993683,
     "lon": -97.5252990723,
@@ -20974,8 +21010,8 @@
     "airport_name": "Maupiti Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -16.42650032043457,
-    "lon": -152.24400329589844,
+    "lat": -16.4265,
+    "lon": -152.244003,
     "iso_country": "PF"
   },
   {
@@ -22115,7 +22151,7 @@
   {
     "iata": "MKZ",
     "airport_name": "Malacca International Airport",
-    "city": "Malacca",
+    "city": "Malacca City",
     "country": "Malaysia",
     "lat": 2.265613,
     "lon": 102.252778,
@@ -23242,8 +23278,8 @@
     "airport_name": "Mataiva Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -14.8681001663208,
-    "lon": -148.7169952392578,
+    "lat": -14.872721,
+    "lon": -148.713997,
     "iso_country": "PF"
   },
   {
@@ -25166,7 +25202,7 @@
   {
     "iata": "OAX",
     "airport_name": "Xoxocotlán International Airport",
-    "city": "Oaxaca de Juárez",
+    "city": "Oaxaca City",
     "country": "Mexico",
     "lat": 16.998773,
     "lon": -96.726092,
@@ -25180,6 +25216,15 @@
     "lat": 48.081402,
     "lon": 11.2831,
     "iso_country": "DE"
+  },
+  {
+    "iata": "OBI",
+    "airport_name": "Óbidos/Tiriós Airport",
+    "city": "Aldeia Tiriós",
+    "country": "Brazil",
+    "lat": 2.224537,
+    "lon": -55.944711,
+    "iso_country": "BR"
   },
   {
     "iata": "OBO",
@@ -25210,11 +25255,11 @@
   },
   {
     "iata": "OCC",
-    "airport_name": "Francisco De Orellana Airport",
+    "airport_name": "Francisco de Orellana Airport",
     "city": "Coca",
     "country": "Ecuador",
-    "lat": -0.462886,
-    "lon": -76.986801,
+    "lat": -0.457206,
+    "lon": -76.989893,
     "iso_country": "EC"
   },
   {
@@ -25796,7 +25841,7 @@
   {
     "iata": "ONT",
     "airport_name": "Ontario International Airport",
-    "city": "Ontario, California",
+    "city": "Ontario",
     "country": "United States",
     "lat": 34.056,
     "lon": -117.600998,
@@ -25984,7 +26029,7 @@
   },
   {
     "iata": "OSL",
-    "airport_name": "Oslo-Gardermoen International Airport",
+    "airport_name": "Oslo Airport",
     "city": "Oslo",
     "country": "Norway",
     "lat": 60.193901,
@@ -26480,7 +26525,7 @@
   {
     "iata": "PBC",
     "airport_name": "Hermanos Serdán International Airport",
-    "city": "Heroica Puebla de Zaragoza",
+    "city": "Puebla",
     "country": "Mexico",
     "lat": 19.158465,
     "lon": -98.371582,
@@ -27479,7 +27524,7 @@
   {
     "iata": "PMI",
     "airport_name": "Palma de Mallorca Airport",
-    "city": "Palma",
+    "city": "Palma de Mallorca",
     "country": "Spain",
     "lat": 39.551701,
     "lon": 2.73881,
@@ -27938,7 +27983,7 @@
   {
     "iata": "PQC",
     "airport_name": "Phú Quốc International Airport",
-    "city": "Phu Quoc Island",
+    "city": "Phú Quốc",
     "country": "Vietnam",
     "lat": 10.169783,
     "lon": 103.99353,
@@ -29227,8 +29272,8 @@
     "airport_name": "Rangiroa Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -14.954299926757812,
-    "lon": -147.66099548339844,
+    "lat": -14.9543,
+    "lon": -147.660995,
     "iso_country": "PF"
   },
   {
@@ -29648,7 +29693,7 @@
   {
     "iata": "RND",
     "airport_name": "Randolph Air Force Base",
-    "city": "Universal City",
+    "city": "San Antonio",
     "country": "United States",
     "lat": 29.529699,
     "lon": -98.2789,
@@ -30082,8 +30127,8 @@
     "airport_name": "Rurutu Airport",
     "city": "Avera",
     "country": "French Polynesia",
-    "lat": -22.434099197387695,
-    "lon": -151.36099243164062,
+    "lat": -22.433593,
+    "lon": -151.36073,
     "iso_country": "PF"
   },
   {
@@ -31630,8 +31675,8 @@
     "airport_name": "Stella Maris Airport",
     "city": "Stella Maris",
     "country": "Bahamas",
-    "lat": 23.582317,
-    "lon": -75.268621,
+    "lat": 23.58303,
+    "lon": -75.268873,
     "iso_country": "BS"
   },
   {
@@ -32422,8 +32467,8 @@
     "airport_name": "Cyril E. King Airport",
     "city": "Charlotte Amalie",
     "country": "U.S. Virgin Islands",
-    "lat": 18.337091,
-    "lon": -64.977251,
+    "lat": 18.337243,
+    "lon": -64.973349,
     "iso_country": "VI"
   },
   {
@@ -32492,7 +32537,7 @@
   {
     "iata": "SUI",
     "airport_name": "Vladislav Ardzinba Sukhum International Airport",
-    "city": "Sokhumi",
+    "city": "Sukhumi",
     "country": "Georgia",
     "lat": 42.8582,
     "lon": 41.128101,
@@ -33376,8 +33421,8 @@
     "airport_name": "Treasure Cay Airport",
     "city": "Treasure Cay",
     "country": "Bahamas",
-    "lat": 26.745300293,
-    "lon": -77.3912963867,
+    "lat": 26.7453,
+    "lon": -77.391296,
     "iso_country": "BS"
   },
   {
@@ -33491,7 +33536,7 @@
   {
     "iata": "TDK",
     "airport_name": "Taldykorgan Airport",
-    "city": "Taldyqorğan",
+    "city": "Taldykorgan",
     "country": "Kazakhstan",
     "lat": 45.12255,
     "lon": 78.442758,
@@ -34150,8 +34195,8 @@
     "airport_name": "Takapoto Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -14.709500312805176,
-    "lon": -145.24600219726562,
+    "lat": -14.7095,
+    "lon": -145.246002,
     "iso_country": "PF"
   },
   {
@@ -34186,14 +34231,14 @@
     "airport_name": "Takaroa Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -14.45580005645752,
-    "lon": -145.02499389648438,
+    "lat": -14.4558,
+    "lon": -145.024994,
     "iso_country": "PF"
   },
   {
     "iata": "TLC",
     "airport_name": "Adolfo López Mateos International Airport",
-    "city": "Toluca de Lerdo",
+    "city": "Toluca",
     "country": "Mexico",
     "lat": 19.3369,
     "lon": -99.56583,
@@ -35068,8 +35113,8 @@
     "airport_name": "Tubuai Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -23.365400314331055,
-    "lon": -149.5240020751953,
+    "lat": -23.3654,
+    "lon": -149.524002,
     "iso_country": "PF"
   },
   {
@@ -35111,7 +35156,7 @@
   {
     "iata": "TUI",
     "airport_name": "Turaif Domestic Airport",
-    "city": "Turaif",
+    "city": "Turaifah",
     "country": "Saudi Arabia",
     "lat": 31.692188,
     "lon": 38.731544,
@@ -35236,7 +35281,7 @@
   },
   {
     "iata": "TVT",
-    "airport_name": "Tashkent-Khumo International Airport",
+    "airport_name": "Tashkent-Humo International Airport",
     "city": "Tashkent",
     "country": "Uzbekistan",
     "lat": 41.312889,
@@ -38272,8 +38317,8 @@
     "airport_name": "Manihi Airport",
     "city": "",
     "country": "French Polynesia",
-    "lat": -14.436800003051758,
-    "lon": -146.07000732421875,
+    "lat": -14.43536,
+    "lon": -146.068433,
     "iso_country": "PF"
   },
   {
@@ -38428,6 +38473,24 @@
     "lat": 48.260863,
     "lon": -103.75116,
     "iso_country": "US"
+  },
+  {
+    "iata": "XXX",
+    "airport_name": "North Pole Santa Airport",
+    "city": "North Pole",
+    "country": "Greenland",
+    "lat": 90,
+    "lon": 0,
+    "iso_country": "GL"
+  },
+  {
+    "iata": "XYI",
+    "airport_name": "Sansha Yongxing Airport",
+    "city": "Woody Island",
+    "country": "Paracel Islands (disputed)",
+    "lat": 16.8328,
+    "lon": 112.344002,
+    "iso_country": "XP"
   },
   {
     "iata": "YAA",
